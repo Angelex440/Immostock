@@ -1,0 +1,5 @@
+﻿Codigo,Agrupacion_ID,Espacio,Elemento,Categoria,Cantidad,Estado_fisico,Estado_gestion,Valor_unitario_COP,Fecha_compra,Proveedor,Observaciones
+,AGR-D-SV,SALA DE ESPERA,Poltrona tapizada bouclé crema,Mobiliario,2,Bueno,Asignado,1450000,2026-11-18,Proveedor Mobiliario 01,Dotación inicial sala de ventas Proyecto D
+,AGR-D-AM1,COMEDOR,Lámpara colgante latón,Iluminación,2,Bueno,Pendiente de llegada,480000,2026-11-19,Proveedor Iluminación 07,Entrega programada próxima semana
+,AGR-D-AM1,SALA,Cuadro abstracto gran formato,Decoración,3,Bueno,Asignado,320000,2026-11-20,Proveedor Arte 06,Montaje apartamento modelo tipología 1
+,AGR-BOD,ESTANTERÍA A1,Set de cojines lino natural,Textiles,6,Bueno,En bodega,95000,2026-11-15,Proveedor Textiles 03,Stock de reposición rápida

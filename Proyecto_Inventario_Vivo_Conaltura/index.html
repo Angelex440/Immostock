@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Immostock — Gestión Inteligente de Inventario Inmobiliario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="text-[#162920] antialiased selection:bg-[#006838]/15 selection:text-[#004d29]">
+
+<!-- ==========================================
+     1. HOME PAGE · IMMOSTOCK
+     ========================================== -->
+<div id="homeScreen" class="min-h-screen flex flex-col">
+  <!-- Top Bar (3 zonas limpias con difuminado Conaltura) -->
+  <header class="navbar-conaltura sticky top-0 z-30">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
+      <a href="#home-inicio" class="inline-flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-white/15 border border-[#8dc63f]/70 grid place-items-center text-xs font-semibold text-white">IM</span>
+        <span>Immostock</span>
+      </a>
+
+      <nav aria-label="Navegación de inicio" class="hidden md:flex items-center gap-7 text-sm font-medium text-[#D7EFE0]">
+        <a href="#que-hace" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Qué hace</a>
+        <a href="#modulos" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Módulos</a>
+        <a href="#ciclo" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Ciclo de vida</a>
+        <a href="#roles" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Roles</a>
+      </nav>
+
+      <div class="shrink-0">
+        <button id="homeNavCta" type="button" onclick="openHomeAction()" class="btn btn-conaltura whitespace-nowrap shrink-0">
+          Iniciar sesión
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home-inicio" class="flex-1">
+    <!-- Hero Principal -->
+    <section class="py-10 sm:py-16">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+        <div class="home-hero rounded-3xl p-7 sm:p-11 lg:p-14 text-white grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <p class="text-sm font-medium text-[#D7EFE0]">
+              Immostock · Plataforma de inventario inmobiliario para salas de ventas, apartamentos modelo y bodega
+            </p>
+            <h1 class="font-display font-bold text-white leading-[1.08] tracking-tight text-[clamp(2.1rem,3.8vw,3.35rem)]">
+              Control total del mobiliario y activos en cada proyecto inmobiliario
+            </h1>
+            <p class="text-base sm:text-[17px] text-[#E1F3E7] leading-relaxed max-w-2xl">
+              Immostock centraliza el inventario de tus salas de ventas, apartamentos modelo y bodega central en un solo lugar. Permite filtrar activos por responsable, detectar mobiliario reutilizable antes de comprar, decidir traslados o saldos al cierre de proyectos y auditar cada movimiento con códigos QR.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button id="homeHeroCta" type="button" onclick="openHomeAction()" class="btn btn-conaltura px-6 py-3 text-sm font-semibold">
+                <svg class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+                </svg>
+                <span>Iniciar sesión</span>
+              </button>
+              <a href="#que-hace" class="btn btn-nav-ghost px-5 py-3 text-sm">
+                <span>Explorar cómo funciona</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Resumen en vivo de la plataforma -->
+          <div class="lg:col-span-5">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 space-y-5">
+              <div class="flex items-center justify-between border-b border-white/15 pb-3.5">
+                <span class="font-display text-sm font-semibold text-white">Panorama operativo en vivo</span>
+                <span class="text-xs font-mono text-[#D7EFE0]">Immostock v2.0</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white/10 rounded-xl p-4 border border-white/10">
+                  <div class="text-xs text-[#D7EFE0]">Elementos activos</div>
+                  <div id="homeStatItems" class="font-display text-2xl font-semibold tabular-nums text-white mt-1">601</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-4 border border-white/10">
+                  <div class="text-xs text-[#D7EFE0]">Proyectos y bodega</div>
+                  <div id="homeStatProjects" class="font-display text-2xl font-semibold tabular-nums text-white mt-1">5</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-4 border border-white/10">
+                  <div class="text-xs text-[#D7EFE0]">Movimientos trazados</div>
+                  <div id="homeStatMovs" class="font-display text-2xl font-semibold tabular-nums text-white mt-1">123</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-4 border border-white/10">
+                  <div class="text-xs text-[#D7EFE0]">Roles operativos</div>
+                  <div class="font-display text-2xl font-semibold tabular-nums text-white mt-1">10</div>
+                </div>
+              </div>
+
+              <div class="text-xs text-[#D7EFE0] leading-relaxed pt-1">
+                Cobertura completa de recepción, solicitudes de dotación, traslados entre proyectos, venta en saldos, verificación física y auditoría de datos.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qué hace Immostock (Bento Asimétrico) -->
+    <section id="que-hace" class="py-12 sm:py-16">
+      <div id="modulos" class="max-w-[1200px] mx-auto px-5 sm:px-8 space-y-10">
+        <div class="max-w-2xl space-y-2.5">
+          <p class="text-sm font-semibold text-[#006838]">Qué hace Immostock</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#162920]">
+            Diseñado para evitar compras duplicadas, pérdidas en exhibición y cierres desordenados
+          </h2>
+          <p class="text-sm sm:text-base text-[#526B5E] leading-relaxed">
+            Cada módulo responde a un reto real de la operación inmobiliaria, conectando a los responsables de cada espacio con Bodega Central, Compras, Área Comercial y Finanzas.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Card 01 (span 2) -->
+          <article class="card lg:col-span-2 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs text-[#526B5E]">
+                <span class="font-mono font-medium text-[#006838]">01.</span>
+                <svg class="w-5 h-5 text-[#006838]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+                </svg>
+              </div>
+              <h3 class="font-display text-xl font-semibold text-[#162920]">Inventario segmentado por rol y proyecto</h3>
+              <p class="text-sm text-[#526B5E] leading-relaxed">
+                Cada responsable de sala de ventas o apartamento modelo accede directamente a las agrupaciones y elementos a su cargo, con fichas detalladas, valoración en COP, estado físico, historial de reparaciones y código QR individual.
+              </p>
+            </div>
+            <div class="text-xs text-[#526B5E] pt-4 border-t border-[#E8F0EB]">
+              Dashboard por rol · Filtros avanzados · Fichas con QR y trazabilidad
+            </div>
+          </article>
+
+          <!-- Card 02 (span 1) -->
+          <article class="card flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs text-[#526B5E]">
+                <span class="font-mono font-medium text-[#006838]">02.</span>
+                <svg class="w-5 h-5 text-[#006838]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z" />
+                </svg>
+              </div>
+              <h3 class="font-display text-xl font-semibold text-[#162920]">Solicitudes y compras inteligentes</h3>
+              <p class="text-sm text-[#526B5E] leading-relaxed">
+                Al solicitar dotación o reposición por daño, Immostock busca automáticamente mobiliario en buen estado en Bodega Central o en proyectos en cierre antes de aprobar una compra nueva.
+              </p>
+            </div>
+            <div class="text-xs text-[#526B5E] pt-4 border-t border-[#E8F0EB]">
+              Detección de reuso · Flujo de aprobación · Notificaciones
+            </div>
+          </article>
+
+          <!-- Card 03 (span 1) -->
+          <article class="card flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs text-[#526B5E]">
+                <span class="font-mono font-medium text-[#006838]">03.</span>
+                <svg class="w-5 h-5 text-[#006838]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+                </svg>
+              </div>
+              <h3 class="font-display text-xl font-semibold text-[#162920]">Translados & Saldos con reglas claras</h3>
+              <p class="text-sm text-[#526B5E] leading-relaxed">
+                Un motor de reglas medibles evalúa estado físico, antigüedad, reparaciones y valor para sugerir traslado a un proyecto nuevo, almacenamiento en bodega, venta en saldos o baja.
+              </p>
+            </div>
+            <div class="text-xs text-[#526B5E] pt-4 border-t border-[#E8F0EB]">
+              Traslados en lote · Control en tránsito · Recuperación de saldos
+            </div>
+          </article>
+
+          <!-- Card 04 (span 2) -->
+          <article class="card lg:col-span-2 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs text-[#526B5E]">
+                <span class="font-mono font-medium text-[#006838]">04.</span>
+                <svg class="w-5 h-5 text-[#006838]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+                </svg>
+              </div>
+              <h3 class="font-display text-xl font-semibold text-[#162920]">Importación masiva en CSV, actas digitales y auditoría</h3>
+              <p class="text-sm text-[#526B5E] leading-relaxed">
+                Carga nuevos inventarios desde archivos CSV con validación en tiempo real fila por fila, firma actas digitales al reasignar responsables y concilia conteos físicos sin hojas sueltas ni datos duplicados.
+              </p>
+            </div>
+            <div class="text-xs text-[#526B5E] pt-4 border-t border-[#E8F0EB]">
+              Importador CSV · Catálogo estándar · Verificación física y auditoría de calidad
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ciclo de Vida -->
+    <section id="ciclo" class="py-12 sm:py-16 border-t border-[#DAE7DF] bg-white/75">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8 space-y-10">
+        <div class="max-w-2xl space-y-2.5">
+          <p class="text-sm font-semibold text-[#006838]">Ciclo de vida operativo</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#162920]">
+            Cuatro pasos para mantener el inventario siempre actualizado
+          </h2>
+        </div>
+
+        <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <li class="kpi">
+            <span class="font-mono text-xs font-medium text-[#006838]">Paso 01</span>
+            <h3 class="font-display text-base font-semibold text-[#162920]">Registro y carga CSV</h3>
+            <p class="text-sm text-[#526B5E]">Ingresa mobiliario nuevo manualmente, desde el catálogo estándar o importando plantillas CSV validadas.</p>
+          </li>
+          <li class="kpi">
+            <span class="font-mono text-xs font-medium text-[#006838]">Paso 02</span>
+            <h3 class="font-display text-base font-semibold text-[#162920]">Asignación y actas</h3>
+            <p class="text-sm text-[#526B5E]">Vincula cada elemento a su proyecto, espacio y responsable con respaldo de acta digital de entrega.</p>
+          </li>
+          <li class="kpi">
+            <span class="font-mono text-xs font-medium text-[#006838]">Paso 03</span>
+            <h3 class="font-display text-base font-semibold text-[#162920]">Novedades y solicitudes</h3>
+            <p class="text-sm text-[#526B5E]">Reporta daños, reparaciones o solicitudes de reposición activando alertas inmediatas a las áreas clave.</p>
+          </li>
+          <li class="kpi">
+            <span class="font-mono text-xs font-medium text-[#006838]">Paso 04</span>
+            <h3 class="font-display text-base font-semibold text-[#162920]">Reutilización y cierre</h3>
+            <p class="text-sm text-[#526B5E]">Al cerrar un proyecto, redistribuye activos hacia nuevos lanzamientos, bodega o lista de saldos.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Roles y CTA final -->
+    <section id="roles" class="py-12 sm:py-16 border-t border-[#DAE7DF]">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <p class="text-sm font-semibold text-[#006838]">Colaboración por roles</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#162920]">
+            Cada área visualiza la información exacta que necesita para decidir
+          </h2>
+          <p class="text-sm sm:text-base text-[#526B5E] leading-relaxed">
+            Desde los líderes de salas de ventas y apartamentos modelo hasta Administración de Bodega, Compras, Área Comercial y Finanzas: todos operan sobre una única fuente de verdad con trazabilidad completa.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="card space-y-4">
+            <h3 class="font-display text-lg font-semibold text-[#162920]">¿Listo para ingresar a Immostock?</h3>
+            <p class="text-sm text-[#526B5E] leading-relaxed">
+              Accede con tu usuario y contraseña para consultar el inventario de tus proyectos, gestionar solicitudes y descargar reportes en CSV.
+            </p>
+            <button type="button" onclick="openHomeAction()" class="btn btn-conaltura w-full py-2.5 text-sm font-semibold">
+              <span>Acceder al sistema</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#DAE7DF] bg-white py-8">
+    <div class="max-w-[1200px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#526B5E]">
+      <div class="flex items-center gap-2 font-display font-semibold text-[#162920]">
+        <span>Immostock</span>
+        <span class="text-[#94B0A1]" aria-hidden="true">·</span>
+        <span class="font-sans font-normal text-[#526B5E]">Gestión de Inventario Inmobiliario</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#que-hace" class="hover:text-[#006838] transition-colors">Qué hace</a>
+        <a href="#ciclo" class="hover:text-[#006838] transition-colors">Ciclo de vida</a>
+        <button type="button" onclick="openHomeAction()" class="font-medium text-[#006838] hover:underline">Iniciar sesión</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ==========================================
+     2. LOGIN PAGE · SOLO USUARIO Y CONTRASEÑA
+     ========================================== -->
+<div id="loginScreen" class="hidden min-h-screen flex flex-col">
+  <div class="px-5 sm:px-8 py-5 flex items-center justify-between max-w-[1200px] w-full mx-auto">
+    <button type="button" onclick="showScreen('home')" class="btn btn-sm">
+      <svg class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+      </svg>
+      <span>Volver al inicio</span>
+    </button>
+  </div>
+
+  <main class="flex-1 flex items-center justify-center px-5 pb-14">
+    <div class="w-full max-w-[420px] bg-white border border-[#DAE7DF] rounded-2xl overflow-hidden shadow-xl">
+      <div class="login-card-head px-7 py-6 text-white">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/15 border border-[#8dc63f]/75 grid place-items-center font-display font-semibold text-sm text-white shrink-0">
+            IM
+          </div>
+          <div>
+            <h1 class="font-display text-xl font-semibold text-white leading-tight">Immostock</h1>
+            <p class="text-xs text-[#D7EFE0] mt-0.5">Acceso a la plataforma de inventario</p>
+          </div>
+        </div>
+      </div>
+
+      <form id="loginForm" class="p-7 space-y-5" novalidate>
+        <div id="loginError" role="alert" class="hidden flex items-start gap-2 rounded-xl bg-[#FDEEEC] border border-[#F2CCC6] px-3.5 py-2.5 text-xs font-medium text-[#8F3226]">
+          <svg class="w-4 h-4 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+          </svg>
+          <span id="loginErrorText">Ingresa tu usuario y contraseña.</span>
+        </div>
+
+        <div class="field">
+          <label for="loginUser">Usuario</label>
+          <div class="login-input-wrap">
+            <svg class="login-input-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+            </svg>
+            <input id="loginUser" name="username" type="text" autocomplete="username" required placeholder="Ingresa tu usuario" class="input w-full pl-10">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="loginPass">Contraseña</label>
+          <div class="login-input-wrap">
+            <svg class="login-input-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+            </svg>
+            <input id="loginPass" name="password" type="password" autocomplete="current-password" required placeholder="Ingresa tu contraseña" class="input w-full pl-10 pr-10">
+            <button id="toggleLoginPass" type="button" aria-label="Mostrar contraseña" class="login-pass-toggle">
+              <svg id="passIconEye" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+              </svg>
+              <svg id="passIconEyeSlash" class="w-4 h-4 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-conaltura w-full py-2.5 text-sm font-semibold">
+          <span>Iniciar sesión</span>
+        </button>
+      </form>
+    </div>
+  </main>
+</div>
+
+<!-- ==========================================
+     3. APLICACIÓN PRINCIPAL · IMMOSTOCK
+     ========================================== -->
+<div id="appShell" class="app hidden min-h-screen w-full flex flex-col lg:flex-row">
+  <!-- SIDEBAR (anchura en porcentaje, texto siempre completo) -->
+  <aside class="sidebar w-full lg:w-[24%] lg:shrink-0 border-b lg:border-b-0 lg:border-r border-[#D8E7DD] flex flex-col px-4 py-5 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto z-20">
+    <div class="brand flex items-center gap-3 px-2 pb-5 mb-4 border-b border-[#DCE9E0]">
+      <div class="brand-mark w-10 h-10 rounded-xl text-white font-display font-semibold grid place-items-center text-sm tracking-wide shrink-0 shadow-xs">
+        IM
+      </div>
+      <div class="flex-1 min-w-0">
+        <h1 class="font-display text-[15.5px] font-semibold leading-snug text-[#153525]">Immostock</h1>
+        <small class="block text-xs text-[#4D6659] mt-0.5 leading-snug">Gestión de Inventario v2.0</small>
+      </div>
+    </div>
+
+    <div class="nav-section px-2.5 pt-1 pb-1.5 text-[11.5px] font-semibold tracking-wide text-[#5B7568]">
+      Operación
+    </div>
+    <nav class="nav-list flex flex-wrap lg:flex-col gap-1.5" id="navList" aria-label="Navegación principal">
+      <button class="nav-item active" data-view="dashboard">
+        <span class="nav-label">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0 0 20.25 18V6A2.25 2.25 0 0 0 18 3.75H6A2.25 2.25 0 0 0 3.75 6v12A2.25 2.25 0 0 0 6 20.25Z" />
+          </svg>
+          <span>Dashboard & Ciclo de Vida</span>
+        </span>
+      </button>
+
+      <button class="nav-item" data-view="inventario">
+        <span class="nav-label">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+          </svg>
+          <span>Inventario por Rol</span>
+        </span>
+        <span class="nav-badge" id="nb-inv">601</span>
+      </button>
+
+      <button class="nav-item" data-view="solicitudes">
+        <span class="nav-label">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25ZM6.75 12h.008v.008H6.75V12Zm0 3h.008v.008H6.75V15Zm0 3h.008v.008H6.75V18Z" />
+          </svg>
+          <span>Solicitudes</span>
+        </span>
+        <span class="nav-badge" id="nb-sol">0</span>
+      </button>
+
+      <button class="nav-item" data-view="caminos">
+        <span class="nav-label">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+          </svg>
+          <span>Translados & Saldos</span>
+        </span>
+        <span class="nav-badge" id="nb-cierre">0</span>
+      </button>
+
+      <button class="nav-item" data-view="proyectos">
+        <span class="nav-label">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z" />
+          </svg>
+          <span>Proyectos y Responsables</span>
+        </span>
+      </button>
+
+      <button class="nav-item" data-view="movimientos">
+        <span class="nav-label">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+          </svg>
+          <span>Trazabilidad y Movimientos</span>
+        </span>
+        <span class="nav-badge" id="nb-mov">123</span>
+      </button>
+
+      <div class="nav-section w-full px-2.5 pt-3.5 pb-1.5 text-[11.5px] font-semibold tracking-wide text-[#5B7568]">
+        Carga, Librería y Calidad
+      </div>
+
+      <button class="nav-item" data-view="actas">
+        <span class="nav-label">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+          </svg>
+          <span>Importar CSV & Actas</span>
+        </span>
+        <span class="nav-badge">CSV</span>
+      </button>
+
+      <button class="nav-item" data-view="libreria">
+        <span class="nav-label">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+          </svg>
+          <span>Librería & Catálogo</span>
+        </span>
+        <span class="nav-badge" id="nb-lib">0</span>
+      </button>
+
+      <button class="nav-item" data-view="verificacion">
+        <span class="nav-label">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0 1 18 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3 1.5 1.5 3-3.75" />
+          </svg>
+          <span>Verificación Física</span>
+        </span>
+        <span class="nav-badge" id="nb-ver">83%</span>
+      </button>
+
+      <button class="nav-item" data-view="calidad">
+        <span class="nav-label">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+          </svg>
+          <span>Auditoría & Casos (CU01-14)</span>
+        </span>
+        <span class="nav-badge danger" id="nb-err">0</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-foot hidden lg:grid gap-3 mt-auto pt-4 border-t border-[#DCE9E0] text-xs text-[#4D6659] leading-relaxed">
+      <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-xl bg-[#EBF5EE] border border-[#D4E6DA]">
+        <span class="inline-flex items-center gap-1.5 font-medium text-[#153525] min-w-0">
+          <svg class="w-4 h-4 text-[#006838] shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+          </svg>
+          <span id="activeUserLabel" class="truncate">Usuario</span>
+        </span>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" class="btn btn-sm btn-sidebar px-2 py-1" onclick="showScreen('home')" title="Ver página de inicio">
+            <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+            </svg>
+          </button>
+          <button type="button" class="btn btn-sm btn-sidebar-danger px-2 py-1" onclick="logoutImmostock()" title="Cerrar sesión">
+            <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5">
+        <button class="btn btn-sm btn-sidebar" onclick="exportCSV('inventario')">
+          <svg class="w-3.5 h-3.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          <span>Inv. CSV</span>
+        </button>
+        <button class="btn btn-sm btn-sidebar" onclick="exportCSV('solicitudes')">
+          <svg class="w-3.5 h-3.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          <span>Sol. CSV</span>
+        </button>
+        <button class="btn btn-sm btn-sidebar" onclick="exportCSV('movimientos')">
+          <svg class="w-3.5 h-3.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          <span>Mov. CSV</span>
+        </button>
+        <button class="btn btn-sm btn-sidebar-danger" onclick="resetAllData()">
+          <svg class="w-3.5 h-3.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN (76% restante en escritorio) -->
+  <div class="main w-full lg:w-[76%] flex-1 flex flex-col min-w-0">
+    <header class="topbar navbar-conaltura sticky top-0 z-30 px-4 sm:px-7 py-4 flex items-center justify-between gap-4 flex-wrap">
+      <div class="topbar-left min-w-0 flex-1 basis-[260px]">
+        <h2 id="viewTitle" class="font-display text-[19px] font-semibold leading-snug text-white">
+          Dashboard Ejecutivo & Ciclo de Vida
+        </h2>
+        <p id="viewSubtitle" class="text-[13px] text-[#D7EFE0] mt-0.5 leading-snug">
+          Valoración en tiempo real, salud del inventario y reutilización entre proyectos
+        </p>
+      </div>
+      <div class="topbar-right flex items-center gap-2.5 flex-wrap">
+        <div class="role-box flex items-center gap-2 px-3 py-1.5 rounded-xl text-[13px] transition-colors" title="Cambia el rol para ver el inventario, solicitudes y permisos correspondientes a cada cargo">
+          <svg class="w-4 h-4 text-[#8dc63f] shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+          </svg>
+          <span class="font-medium text-[#D7EFE0]">Rol:</span>
+          <select id="roleSelect" class="bg-transparent border-0 font-medium text-white outline-none cursor-pointer max-w-[230px]">
+            <option value="ADMIN">Todos los roles (Vista completa)</option>
+            <optgroup label="Responsables de Espacio (Inventario por Proyecto)">
+              <option value="RESP-01">RESP-01 · Proyecto A (AGR-A-AM1)</option>
+              <option value="RESP-02">RESP-02 · Proyecto B Líder (SV + AM1)</option>
+              <option value="RESP-03">RESP-03 · Proyecto B Tip. 2 (AGR-B-AM2)</option>
+              <option value="RESP-04">RESP-04 · Proyecto C en Cierre (SV + AM1)</option>
+              <option value="RESP-05">RESP-05 · Proyecto D en Montaje (SV + AM1/2)</option>
+            </optgroup>
+            <optgroup label="Áreas Transversales">
+              <option value="RESP-06">RESP-06 · Administración de Bodega (AGR-BOD)</option>
+              <option value="RESP-07">RESP-07 · Compras (Reutilizable + Pendientes)</option>
+              <option value="RESP-08">RESP-08 · Área Comercial (Espacios Activos)</option>
+              <option value="RESP-09">RESP-09 · Administración y Finanzas (Saldos/Bajas)</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <button class="btn btn-nav-ghost" onclick="goView('actas',{actasTab:'csv'})" title="Importar nuevos inventarios desde archivo CSV">
+          <svg class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+          </svg>
+          <span>Importar CSV</span>
+        </button>
+
+        <button class="btn btn-conaltura" onclick="openNewSolicitudModal()" title="Crear nueva solicitud de dotación, reposición o traslado">
+          <svg class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span>Solicitud</span>
+        </button>
+
+        <button class="btn btn-nav-ghost" onclick="openNewItemModal()">
+          <svg class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+          </svg>
+          <span>Elemento</span>
+        </button>
+
+        <button class="btn btn-nav-notif" onclick="openNotifModal()" title="Centro de notificaciones" aria-label="Centro de notificaciones">
+          <svg class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
+          </svg>
+          <span>Notificaciones</span>
+          <span class="notif-dot" id="notifCount">0</span>
+        </button>
+
+        <button class="btn btn-nav-ghost lg:hidden" onclick="logoutImmostock()" title="Cerrar sesión">
+          <svg class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+          </svg>
+          <span>Salir</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content w-full max-w-[1440px] mx-auto px-4 sm:px-7 pt-6 pb-14" id="appContent"></main>
+  </div>
+</div>
+
+<!-- MODAL GENÉRICO -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="btn btn-sm" onclick="closeModal()">
+        <svg class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+        <span>Cerrar</span>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- Librería reutilizable del proyecto (CSV, Validadores, RBAC, Gráficos SVG, QR, Catálogo e Íconos) -->
+<script src="lib/inventario-sdk.js"></script>
+<!-- Datos del kit (carga local sin errores CORS) -->
+<script src="data/kit_datos.js"></script>
+<!-- Módulos de la aplicación -->
+<script src="js/store.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/views.js"></script>
+<script src="js/actions.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
